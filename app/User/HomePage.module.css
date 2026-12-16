@@ -1,0 +1,445 @@
+.homePage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: #f7f6f3;
+  color: #171717;
+}
+
+.pageContent {
+  width: 100%;
+  max-width: 448px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 18px 96px;
+}
+
+.loadingContent {
+  min-height: 0;
+  padding-top: 32px;
+}
+
+.mainContent,
+.loadingPulse {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loadingPulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.loadingHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton {
+  border-radius: 16px;
+  background-color: #e5e5e5;
+}
+
+.skeletonGreeting {
+  width: 112px;
+  height: 16px;
+  border-radius: 4px;
+}
+.brandBadge {
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  flex: 0 0 50px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.brandBadge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.skeletonName {
+  width: 160px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: #d4d4d4;
+}
+
+.skeletonSalon {
+  height: 176px;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skeletonService {
+  height: 112px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.greetingHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.brandName {
+  color: #181715;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.porange,
+.waiting {
+  color: #f0440a;
+}
+
+.notificationButton {
+  position: relative;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e7e5e4;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #181715;
+}
+
+.notificationIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notificationDot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #f0440a;
+}
+
+.greetingCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.greeting {
+  margin: 0;
+  color: #404040;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.title {
+  margin: 0;
+  color: #111111;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.openingHours {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  color: #525252;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.openIndicator,
+.closedIndicator {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+}
+
+.openIndicator {
+  background-color: #16a34a;
+}
+
+.closedIndicator {
+  background-color: red;
+}
+
+.waveDivider {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin-top: -6px;
+  margin-bottom: -4px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.waveDivider path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waveDivider path:first-child {
+  stroke: #c58a56;
+  stroke-width: 2;
+  opacity: 0.58;
+}
+
+.waveDivider path:last-child {
+  stroke: #567d70;
+  stroke-width: 1.5;
+  opacity: 0.48;
+}
+
+.salonCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: #181715;
+  color: #ffffff;
+}
+
+.offerLabel {
+  margin: 0;
+  color: #ff7658;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.offerText {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bookNow {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 11px;
+  background-color: #f0440a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.bookNow:hover {
+  background-color: #d93805;
+}
+
+.bookNow:active {
+  transform: scale(0.99);
+}
+
+.servicesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  color: #0a0a0a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid rgb(229 229 229 / 0.8);
+  border-radius: 16px;
+  background-color: #ffffff;
+  text-align: center;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.serviceCard:hover {
+  border-color: #d4d4d4;
+}
+
+.serviceCard:active {
+  transform: scale(0.98);
+}
+
+.serviceIconWrap {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  border-radius: 9999px;
+  background-color: #f3f1ec;
+}
+
+.serviceIcon,
+.navIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.serviceIcon {
+  color: #171717;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.roundedServiceIcon path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.serviceTitle {
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.serviceSubtitle {
+  margin-top: 2px;
+  color: #737373;
+  font-size: 12px;
+}
+
+.bottomNav {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  max-width: 448px;
+  align-items: center;
+  border-radius: 30px;
+  justify-content: space-around;
+  padding: 10px 24px;
+  margin-bottom: 15px;
+  transform: translateX(-50%);
+  border-top: 1px solid #e5e5e5;
+  background-color: rgb(255 255 255 / 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #a3a3a3;
+  transition: color 150ms ease;
+}
+
+.navLink:hover {
+  color: #f0440a;
+}
+
+.activeNavLink {
+  color: #f0440a;
+}
+
+.navLabel,
+.navLabelActive {
+  font-size: 11px;
+}
+
+.navIconFilled {
+  fill: currentColor;
+}
+
+.navIconOutlined {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.navIconOutlined path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navLabel {
+  font-weight: 500;
+}
+
+.navLabelActive {
+  color: #f0440a;
+  font-weight: 600;
+}
+
+.unreadBadge {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #d97706;
+}
