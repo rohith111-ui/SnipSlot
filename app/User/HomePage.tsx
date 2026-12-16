@@ -73,7 +73,7 @@ function getGreeting() {
   return "Good evening";
 }
 
-function formatTime12h(time24) {
+function formatTime12h(time24: string) {
   if (!time24) return "";
   const [hStr, mStr] = time24.split(":");
   let h = parseInt(hStr, 10);
@@ -85,7 +85,7 @@ function formatTime12h(time24) {
 export default function HomePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<{ name?: string; phone?: string } | null>(null);
   const [todayHours, setTodayHours] = useState("10:00 AM - 8:00 PM");
   const [offerText, setOfferText] = useState(
     "Flat 20% off on Haircut + Beard combos this week"
@@ -120,7 +120,7 @@ export default function HomePage() {
     }
 
     // Unread notifications count for bell badge
-    const notifications = getNotifications(activeUser.phone);
+    const notifications: { read: boolean }[] = getNotifications(activeUser.phone);
     setUnreadCount(notifications.filter((n) => !n.read).length);
 
     setLoading(false);
@@ -186,13 +186,7 @@ export default function HomePage() {
                     : "Notifications"
                 }
               >
-                <svg
-                  className={styles.notificationIcon}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" />
-                </svg>
+                <BellIcon  size = {20}/>
                 {unreadCount > 0 && <span className={styles.notificationDot} />}
               </Link>
             </div>
