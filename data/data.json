@@ -30,10 +30,19 @@
     {
       "id": "s4",
       "name": "Head massage",
-      "category": "skin",
+      "category": "hair",
       "price": 200,
       "durationMin": 30,
       "description": "Relaxing scalp massage",
+      "active": true
+    },
+    {
+      "id": "s5",
+      "name": "Facial",
+      "category": "skin",
+      "price": 250,
+      "durationMin": 30,
+      "description": "Tan Removing",
       "active": true
     }
   ],

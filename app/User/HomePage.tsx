@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./HomePage.module.css";
 import {
-  HomeIcon,Calendar,BellIcon
+  HomeIcon,Calendar,BellIcon,ArrowRight
 } from "lucide-react";
 import {
   getCurrentUser,
@@ -19,50 +19,24 @@ const SERVICE_CATEGORIES = [
     title: "Hair",
     subtitle: "Cuts, spa",
     href: "/services?category=hair",
-    icon: (
-      <svg
-        className={styles.serviceIcon}
-        viewBox="0 0 24 24"
-      >
-        <circle cx="6" cy="6" r="3" />
-        <circle cx="6" cy="18" r="3" />
-        <line x1="20" y1="4" x2="8.12" y2="15.88" />
-        <line x1="14.47" y1="14.48" x2="20" y2="20" />
-        <line x1="8.12" y1="8.12" x2="12" y2="12" />
-      </svg>
-    ),
+    image: "/Hair.jpg",
+    count: 3,
   },
   {
     id: "skin",
     title: "Skin",
     subtitle: "Facials",
     href: "/services?category=skin",
-    icon: (
-      <svg
-        className={`${styles.serviceIcon} ${styles.roundedServiceIcon}`}
-        viewBox="0 0 24 24"
-      >
-        <path
-          d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"
-        />
-      </svg>
-    ),
+    image: "/Skin.jpg",
+    count: 1,
   },
   {
     id: "beard",
     title: "Beard",
     subtitle: "Trim, shape",
     href: "/services?category=beard",
-    icon: (
-      <svg
-        className={`${styles.serviceIcon} ${styles.roundedServiceIcon}`}
-        viewBox="0 0 24 24"
-      >
-        <path
-          d="M4 11c0 4.5 3.5 8 8 8s8-3.5 8-8v-1c-2 1.5-4.5 2-8 2s-6-.5-8-2v1Z"
-        />
-      </svg>
-    ),
+    image: "/Beard.jpg",
+    count: 1,
   },
 ];
 
@@ -235,7 +209,15 @@ export default function HomePage() {
           </section>
 
           <section className={styles.servicesSection}>
-            <h2 className={styles.sectionTitle}>Services</h2>
+            <div className={styles.servicesHeading}>
+              <div>
+                <h2 className={styles.sectionTitle}>Services</h2>
+                <p className={styles.sectionSubtitle}>Our signature treatments</p>
+              </div>
+              <Link href="/services" className={styles.viewAllServices}>
+                View all services
+              </Link>
+            </div>
 
             <div className={styles.serviceGrid}>
               {SERVICE_CATEGORIES.map((cat) => (
@@ -244,9 +226,25 @@ export default function HomePage() {
                   href={cat.href}
                   className={styles.serviceCard}
                 >
-                  <div className={styles.serviceIconWrap}>{cat.icon}</div>
-                  <span className={styles.serviceTitle}>{cat.title}</span>
-                  <span className={styles.serviceSubtitle}>{cat.subtitle}</span>
+                  <div className={styles.serviceImageWrap}>
+                    <img
+                      src={cat.image}
+                      alt={`${cat.title} services`}
+                      className={styles.serviceImage}
+                    />
+                  </div>
+                  <div className={styles.serviceDetails}>
+                    <span className={styles.serviceTitle}>{cat.title}</span>
+                    <span className={styles.serviceSubtitle}>{cat.subtitle}</span>
+                    <div className={styles.serviceFooter}>
+                      <span className={styles.treatmentCount}>
+                        {cat.count} treatments
+                      </span>
+                      <span className={styles.serviceArrow} aria-hidden="true">
+                        <ArrowRight size = {10}/>
+                      </span>
+                    </div>
+                  </div>
                 </Link>
               ))}
             </div>
