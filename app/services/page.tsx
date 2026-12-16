@@ -25,7 +25,6 @@ const serviceImages: Record<string, string> = {
   s4: "/Headmassage.jpg",
   s5: "/Skin.jpg",
   s6: "/Skin.jpg",
-  s7: "/Skin.jpg",
 };
 
 export default function ServicesPage() {

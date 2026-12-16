@@ -38,7 +38,16 @@
     },
     {
       "id": "s5",
-      "name": "Facial",
+      "name": "facial",
+      "category": "skin",
+      "price": 250,
+      "durationMin": 30,
+      "description": "Tan Removing",
+      "active": true
+    },
+    {
+      "id": "s6",
+      "name": "Tan Removal",
       "category": "skin",
       "price": 250,
       "durationMin": 30,
