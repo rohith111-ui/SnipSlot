@@ -1,0 +1,259 @@
+.page {
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  background: #f7f6f3;
+  color: #171717;
+}
+
+.shell {
+  max-width: 448px;
+  margin: 0 auto;
+}
+
+.step {
+  margin: 24px 0 8px;
+  color: #666;
+}
+.backButton {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e8e5e0;
+  border-radius: 50%;
+  background: #fff;
+  color: #171717;
+  margin-right: 10px;
+}
+.brandBadge {
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  flex: 0 0 50px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.brandBadge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.brandHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.brandName {
+  color: #181715;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.porange,
+.waiting {
+  color: #f0440a;
+}
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  font-weight: 800;
+}
+
+.accent {
+  color:#f0440a;
+}
+
+.subtitle {
+  color: #666;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.waveDivider {
+  display: block;
+  width: 100%;
+  height: 65px;
+  margin-top: -6px;
+  margin-bottom: -25px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.waveDivider path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waveDivider path:first-child {
+  stroke: #c58a56;
+  stroke-width: 2;
+  opacity: 0.58;
+}
+
+.waveDivider path:last-child {
+  stroke: #567d70;
+  stroke-width: 1.5;
+  opacity: 0.48;
+}
+
+
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  border: 2px solid #e7e0d5;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.cardTitle {
+  margin: 0 0 10px;
+  color: #555;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 550;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 10px;
+}
+
+.total {
+  color: #d93805;
+  font-weight: 700;
+}
+
+.note {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid #d8d0c4;
+  border-radius: 16px;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+}
+.divider {
+  height: 1px;
+  width: 100%;
+  border-radius: 24px;
+  background-color: #ebe4d8;
+  margin: 10px 20px;
+
+  border: none;
+}
+.divider {
+  flex-shrink: 0;
+  align-self: center;
+  width: 85%;
+  height: 1px;
+  margin: 14px auto;
+  background-color: #ebe4d8;
+}
+.YourSlotDes {
+    font-size: 16px;
+    font-weight: 600;
+}
+.changeLink {
+    display: flex;
+    margin-left: 300PX;
+    margin-top: -26;
+    font-size: 18;
+    text-decoration: underline;
+    color: #d93805;
+    font-weight: 700;
+}
+.paymentNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid #ead8b9;
+  border-radius: 20px;
+  background: #fff8eb;
+  color: #5f5140;
+  cursor: pointer;
+}
+
+.paymentNotice input {
+  margin-top: 5px;
+  accent-color: #f0440a;
+}
+
+.paymentNotice span span {
+  display: block;
+  margin-top: 6px;
+}
+
+.reviewButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bottomNav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  margin: auto -34px 0;
+  padding: 14px 12px 18px;
+  border: 1px solid #ece9e4;
+  border-radius: 28px 28px 28px 28px;
+  background: rgb(255 255 255 / 0.97);
+}
+
+.bottomNav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #9a9a9a;
+  font-size: 13px;
+
+}
+
+.bottomNav .activeNav {
+  color: #f0440a;
+  font-weight: 700;
+}
+.bottomNav :hover {
+    color : #f0440a;
+}
+.reviewButton {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 17px;
+  background: #f0440a;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reviewButton:disabled {
+  background: #66544c;
+  color: #c9c3be;
+  cursor: not-allowed;
+}

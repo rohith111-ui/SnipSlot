@@ -24,10 +24,9 @@
   min-height: 66px;
 }
 
-.backButton,
-.notification {
-  width: 44px;
-  height: 44px;
+.backButton {
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -35,7 +34,7 @@
   border-radius: 50%;
   background: #fff;
   color: #171717;
-  text-decoration: none;
+  
 }
 
 .brand {
@@ -43,7 +42,7 @@
   align-items: center;
   justify-self: start;
   margin-left: 12px;
-  gap: 9px;
+  gap: 0px;
   color: #171717;
   font-size: 23px;
   font-weight: 800;

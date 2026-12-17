@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -73,7 +74,7 @@ export default function PickSlotPage() {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selectedTime, setSelectedTime] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
-
+  const router = useRouter();
   const durationMin = services.reduce(
     (total, service) => total + service.durationMin,
     0
@@ -131,7 +132,7 @@ export default function PickSlotPage() {
         durationMin: bookingDuration,
       })
     );
-    setStatusMessage("Your selected slot has been saved.");
+    router.push("/ReviewConfirm");
   }
 
   return (
