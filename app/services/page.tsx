@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Clock4, Plus, } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Clock4, Plus,Bell,CalendarDays,Home,Minus, ArrowRight } from "lucide-react";
 import { getServices } from "../../lib/store";
 import styles from "./Services.module.css";
 
@@ -25,16 +26,42 @@ const serviceImages: Record<string, string> = {
   s4: "/Headmassage.jpg",
   s5: "/Skin.jpg",
   s6: "/Skin.jpg",
+  s7: "/Skin.jpg",
 };
 
+const SELECTED_SERVICES_KEY = "snipslot_selected_service_ids";
+
 export default function ServicesPage() {
+  const router = useRouter();
   const [services, setServices] = useState<Service[]>([]);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   useEffect(() => {
     setServices(getServices().filter((service: Service) => service.active));
+    const savedIds = sessionStorage.getItem(SELECTED_SERVICES_KEY);
+    if (savedIds) {
+      const parsedIds: unknown = JSON.parse(savedIds);
+      if (Array.isArray(parsedIds) && parsedIds.every((id) => typeof id === "string")) {
+        setSelectedIds(parsedIds);
+      }
+    }
   }, []);
+
+  function toggleService(id: string) {
+    const nextIds = selectedIds.includes(id)
+      ? selectedIds.filter((selectedId) => selectedId !== id)
+      : [...selectedIds, id];
+    setSelectedIds(nextIds);
+    sessionStorage.setItem(SELECTED_SERVICES_KEY, JSON.stringify(nextIds));
+  }
+
+  function goToPickSlot() {
+    if (!selectedIds.length) return;
+    sessionStorage.setItem(SELECTED_SERVICES_KEY, JSON.stringify(selectedIds));
+    router.push("/pick-slot");
+  }
 
   const visibleServices = services.filter((service) => {
     const matchesCategory =
@@ -88,19 +115,46 @@ export default function ServicesPage() {
               </div>
               <div className={styles.serviceAction}>
                 <strong>₹{service.price}</strong>
-                <button type="button" className={styles.addButton}>
-                    <span>Add</span>
-                   <Plus size={20} />
+                <button
+                  type="button"
+                  className={styles.addButton}
+                  aria-pressed={selectedIds.includes(service.id)}
+                  onClick={() => toggleService(service.id)}
+                >
+                    <span>{selectedIds.includes(service.id) ? "Remove" : "Add"}</span>
                 </button>
               </div>
             </article>
           ))}
         </section>
 
-        <button type="button" className={styles.pickSlotButton}>
-          <span>Pick a slot</span>
-          <span aria-hidden="true">→</span>
+        <button
+          type="button"
+          className={styles.pickSlotButton}
+          disabled={!selectedIds.length}
+          onClick={goToPickSlot}
+        >
+          <span>
+            {selectedIds.length
+              ? `Pick a slot`
+              : "Add a service to continue"}
+          </span>
+          <span aria-hidden="true"><ArrowRight size={20} /></span>
         </button>
+         <nav className={styles.bottomNav} aria-label="Bottom navigation">
+          <Link href="/" className={styles.activeNav}>
+            <Home size={21} />
+            <span>Home</span>
+          </Link>
+          <Link href="/bookings">
+            <CalendarDays size={21} />
+            <span>Bookings</span>
+          </Link>
+          <Link href="/bookings">
+            <Bell size={21} />
+            <span>Alerts</span>
+          </Link>
+        </nav>
       </div>
     </main>
   );

@@ -212,7 +212,6 @@ export default function HomePage() {
             <div className={styles.servicesHeading}>
               <div>
                 <h2 className={styles.sectionTitle}>Services</h2>
-                <p className={styles.sectionSubtitle}>Our signature treatments</p>
               </div>
               <Link href="/services" className={styles.viewAllServices}>
                 View all services

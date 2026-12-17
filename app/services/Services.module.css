@@ -6,7 +6,7 @@
 
 .shell {
   width: 100%;
-  max-width: 375px;
+  max-width: 400px;
   min-height: 100vh;
   margin: 0 auto;
   box-sizing: border-box;
@@ -183,6 +183,16 @@
   box-shadow: 0 3px 8px rgb(70 58 43 / 0.04);
 }
 
+.addButton[aria-pressed="true"] {
+  border-color: #f0440a;
+  color: #f0440a;
+}
+
+.pickSlotButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .pickSlotButton {
   width: 100%;
   height: 50px;
@@ -191,7 +201,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: 20px;
+  margin-top: 10px;
   border: 0;
   border-radius: 18px;
   background: #1a1311;
@@ -200,6 +210,36 @@
   font-weight: 700;
   cursor: pointer;
 }
+.bottomNav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 12px 18px;
+  border: 1px solid #ece9e4;
+  margin-top: 10px;
+  border-radius: 28px;
+  background: rgb(255 255 255 / 0.97);
+}
+.bottomNav :hover{
+  color :  #f0440a;
+}
+
+.bottomNav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #9a9a9a;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.bottomNav .activeNav {
+  color: #f0440a;
+  font-weight: 700;
+}
+
 
 @media (max-width: 380px) {
   .shell {

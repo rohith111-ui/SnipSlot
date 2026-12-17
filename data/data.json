@@ -126,6 +126,25 @@
         { "status": "confirmed", "at": "2026-12-14T12:15:00", "note": "Confirmed by salon" },
         { "status": "completed", "at": "2026-12-15T12:05:00", "note": "Visit completed" }
       ]
+    },{
+      "id": "b104",
+      "customerName": "Karthik",
+      "phone": "9900112233",
+      "serviceIds": ["s1","s2"],
+      "date": "2026-12-18",
+      "startTime": "11:30",
+      "durationMin": 60,
+      "total": 600,
+      "status": "confirmed",
+      "note": "",
+      "rejectReason": "",
+      "createdAt": "2026-12-14T12:00:00",
+      "history": [
+        { "status": "pending", "at": "2026-12-18T12:00:00", "note": "Booking requested" },
+        { "status": "confirmed", "at": "2026-12-14T12:15:00", "note": "Confirmed by salon" },
+        { "status": "completed", "at": "2026-12-15T12:05:00", "note": "Visit completed" }
+      ]
     }
+    
   ]
 }
