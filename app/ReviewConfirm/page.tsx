@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getServices } from "../../lib/store";
+import { addBooking, getCurrentUser, getServices, persistBookingToData } from "../../lib/store";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./ReviewConfirm.module.css";
@@ -32,7 +32,8 @@ export default function ReviewPage() {
   const [draft, setDraft] = useState<BookingDraft | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [payAtSalonAccepted, setPayAtSalonAccepted] = useState(false);
-
+  const router = useRouter();
+  const [message, setMessage] = useState("");
   useEffect(() => {
     const savedDraft = sessionStorage.getItem("snipslot_booking_draft");
 
@@ -53,6 +54,41 @@ export default function ReviewPage() {
   if (!draft) {
     return <main><p>No booking draft found. Pick a slot first.</p></main>;
   }
+  async function confirmBooking() {
+  if (!draft || !payAtSalonAccepted) return;
+
+  const user = getCurrentUser();
+
+  if (!user) {
+    router.push("/login");
+    return;
+  }
+
+  const result = addBooking({
+    customerName: user.name,
+    phone: user.phone,
+    serviceIds: draft.serviceIds,
+    date: draft.date,
+    startTime: draft.startTime,
+    durationMin: draft.durationMin,
+    total,
+    note,
+  });
+
+  if (!result.ok) {
+    setMessage(result.error ?? "Unable to create booking.");
+    return;
+  }
+
+  const persisted = await persistBookingToData(result.booking);
+  if (!persisted.ok) {
+    setMessage(persisted.error ?? "Booking saved locally, but not to booking data.");
+    return;
+  }
+
+  sessionStorage.removeItem("snipslot_booking_draft");
+  router.push(`/BookingStatus?bookingId=${result.booking.id}`);
+}
 
   return (
   <main className={styles.page}>
@@ -95,6 +131,7 @@ export default function ReviewPage() {
 
         {services.map((service) => (
           <div className={styles.row} key={service.id}>
+          
             <span>{service.name}</span>
             <span>₹{service.price}</span>
           </div>
@@ -162,9 +199,11 @@ export default function ReviewPage() {
             type="button"
             className={styles.reviewButton}
             disabled={!payAtSalonAccepted}
-             >
+            onClick={confirmBooking}
+          >
             Confirm booking <ArrowRight size={20} />
           </button>
+      {message && <p role="alert">{message}</p>}
       </section>
       <nav className={styles.bottomNav} aria-label="Bottom navigation">
           <Link href="/" className={styles.activeNav}>

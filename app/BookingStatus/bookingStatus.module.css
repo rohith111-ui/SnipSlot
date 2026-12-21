@@ -81,6 +81,17 @@
   
   font-size: 16px;
 }
+.pending i,
+.confirmed i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59a00;
+}
+
+.confirmed i {
+  background: #20a875;
+}
 .waveDivider {
   display: block;
   width: 100%;
@@ -113,4 +124,129 @@
     font-weight: 600;
     margin-top: 20px;
 
+
+}
+.bottomNav {
+  position: sticky;
+  bottom: 0;
+  display: flex;  
+
+  justify-content: space-around;
+  margin: auto -34px 0;
+  padding: 10px 12px 12px;
+  border: 1px solid #ece9e4;
+  border-radius: 28px 28px 28px 28px;
+  background: rgb(255 255 255 / 0.97);
+}
+
+.bottomNav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #9a9a9a;
+  font-size: 9px;
+
+}
+
+.bottomNav .activeNav {
+  color: #f0440a;
+  font-weight: 700;
+}
+.bottomNav :hover {
+    color : #f0440a;
+}
+.card {
+  margin-top: 5px;
+  padding: 20px;
+  border: 2px solid #e7e0d5;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.cardTitle {
+  margin: 0 0 10px;
+  color: #555;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 550;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 10px;
+}
+
+.total {
+  color: #d93805;
+  font-weight: 700;
+}
+.divider {
+  height: 1px;
+  width: 100%;
+  border-radius: 24px;
+  background-color: #ebe4d8;
+  margin: 10px 20px;
+
+  border: none;
+}
+.divider {
+  flex-shrink: 0;
+  align-self: center;
+  width: 85%;
+  height: 1px;
+  margin: 14px auto;
+  background-color: #ebe4d8;
+}
+.cancelButton {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 17px;
+  background: #f0440a;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cancelButton:hover {
+  background: #66544c;
+  color: #c9c3be;
+  
+}
+.cancelDes {
+  display: flex;
+  text-align: center;
+  color: #666;
+  line-height: 1;
+  margin-left: 50px;
+  margin-bottom: 10px;
+
+  font-size: 16px;
+}
+.paymentNotice {
+  display: flex;
+  align-items: flex-start;
+  width :80px;
+  gap: 12px;
+  margin-top: 0px;
+  padding: 10px;
+  border: 1px solid #ead8b9;
+  border-radius: 20px;
+  background: #fff8eb;
+  color: #5f5140;
+  cursor: pointer;
+  font-size: 12px;
+}
+.pending {
+    margin-left: 4px;
 }

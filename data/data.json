@@ -59,25 +59,132 @@
     "slotLengthMin": 30,
     "bannerOffer": "Flat 20% off on Haircut + Beard combos this week",
     "workingHours": {
-      "sun": { "open": "10:00", "close": "20:00", "closed": false },
-      "mon": { "open": "10:00", "close": "20:00", "closed": false },
-      "tue": { "open": "10:00", "close": "20:00", "closed": false },
-      "wed": { "open": "10:00", "close": "20:00", "closed": false },
-      "thu": { "open": "10:00", "close": "20:00", "closed": false },
-      "fri": { "open": "10:00", "close": "20:00", "closed": false },
-      "sat": { "open": "10:00", "close": "20:00", "closed": false }
+      "sun": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      },
+      "mon": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      },
+      "tue": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      },
+      "wed": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      },
+      "thu": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      },
+      "fri": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      },
+      "sat": {
+        "open": "10:00",
+        "close": "20:00",
+        "closed": false
+      }
     },
     "breaks": [
-      { "start": "13:00", "end": "14:00", "label": "Lunch break" }
+      {
+        "start": "13:00",
+        "end": "14:00",
+        "label": "Lunch break"
+      }
     ],
     "holidays": []
   },
   "bookings": [
     {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s4",
+        "s6"
+      ],
+      "date": "2026-12-21",
+      "startTime": "18:00",
+      "durationMin": 60,
+      "total": 450,
+      "note": "",
+      "id": "b68445",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T06:41:08.445Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T06:41:08.445Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s1",
+        "s2"
+      ],
+      "date": "2026-12-21",
+      "startTime": "16:30",
+      "durationMin": 90,
+      "total": 900,
+      "note": "",
+      "id": "b09146",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T06:40:09.146Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T06:40:09.146Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s2",
+        "s5"
+      ],
+      "date": "2026-12-25",
+      "startTime": "16:30",
+      "durationMin": 90,
+      "total": 850,
+      "note": "",
+      "id": "b35995",
+      "status": "Confirmed",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T06:05:35.995Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T06:05:35.995Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
       "id": "b101",
       "customerName": "Ravi",
       "phone": "9876543210",
-      "serviceIds": ["s1", "s3"],
+      "serviceIds": [
+        "s1",
+        "s3"
+      ],
       "date": "2026-12-18",
       "startTime": "16:00",
       "durationMin": 60,
@@ -87,15 +194,25 @@
       "rejectReason": "",
       "createdAt": "2026-12-15T18:42:00",
       "history": [
-        { "status": "pending", "at": "2026-12-15T18:42:00", "note": "Booking requested" },
-        { "status": "confirmed", "at": "2026-12-15T18:45:00", "note": "Confirmed by salon" }
+        {
+          "status": "pending",
+          "at": "2026-12-15T18:42:00",
+          "note": "Booking requested"
+        },
+        {
+          "status": "confirmed",
+          "at": "2026-12-15T18:45:00",
+          "note": "Confirmed by salon"
+        }
       ]
     },
     {
       "id": "b102",
       "customerName": "Ananya",
       "phone": "9845011223",
-      "serviceIds": ["s2"],
+      "serviceIds": [
+        "s2"
+      ],
       "date": "2026-12-16",
       "startTime": "11:00",
       "durationMin": 60,
@@ -105,14 +222,20 @@
       "rejectReason": "",
       "createdAt": "2026-12-15T15:10:00",
       "history": [
-        { "status": "pending", "at": "2026-12-15T15:10:00", "note": "Booking requested" }
+        {
+          "status": "pending",
+          "at": "2026-12-15T15:10:00",
+          "note": "Booking requested"
+        }
       ]
     },
     {
       "id": "b103",
       "customerName": "Karthik",
       "phone": "9900112233",
-      "serviceIds": ["s1"],
+      "serviceIds": [
+        "s1"
+      ],
       "date": "2026-12-15",
       "startTime": "11:30",
       "durationMin": 30,
@@ -122,15 +245,31 @@
       "rejectReason": "",
       "createdAt": "2026-12-14T12:00:00",
       "history": [
-        { "status": "pending", "at": "2026-12-14T12:00:00", "note": "Booking requested" },
-        { "status": "confirmed", "at": "2026-12-14T12:15:00", "note": "Confirmed by salon" },
-        { "status": "completed", "at": "2026-12-15T12:05:00", "note": "Visit completed" }
+        {
+          "status": "pending",
+          "at": "2026-12-14T12:00:00",
+          "note": "Booking requested"
+        },
+        {
+          "status": "confirmed",
+          "at": "2026-12-14T12:15:00",
+          "note": "Confirmed by salon"
+        },
+        {
+          "status": "completed",
+          "at": "2026-12-15T12:05:00",
+          "note": "Visit completed"
+        }
       ]
-    },{
+    },
+    {
       "id": "b104",
       "customerName": "Karthik",
       "phone": "9900112233",
-      "serviceIds": ["s1","s2"],
+      "serviceIds": [
+        "s1",
+        "s2"
+      ],
       "date": "2026-12-18",
       "startTime": "11:30",
       "durationMin": 60,
@@ -140,11 +279,56 @@
       "rejectReason": "",
       "createdAt": "2026-12-14T12:00:00",
       "history": [
-        { "status": "pending", "at": "2026-12-18T12:00:00", "note": "Booking requested" },
-        { "status": "confirmed", "at": "2026-12-14T12:15:00", "note": "Confirmed by salon" },
-        { "status": "completed", "at": "2026-12-15T12:05:00", "note": "Visit completed" }
+        {
+          "status": "pending",
+          "at": "2026-12-18T12:00:00",
+          "note": "Booking requested"
+        },
+        {
+          "status": "confirmed",
+          "at": "2026-12-14T12:15:00",
+          "note": "Confirmed by salon"
+        },
+        {
+          "status": "completed",
+          "at": "2026-12-15T12:05:00",
+          "note": "Visit completed"
+        }
+      ]
+    },
+    {
+      "id": "b105",
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s1",
+        "s2"
+      ],
+      "date": "2026-12-20",
+      "startTime": "11:30",
+      "durationMin": 60,
+      "total": 600,
+      "status": "confirmed",
+      "note": "",
+      "rejectReason": "",
+      "createdAt": "2026-12-14T12:00:00",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-18T12:00:00",
+          "note": "Booking requested"
+        },
+        {
+          "status": "confirmed",
+          "at": "2026-12-14T12:15:00",
+          "note": "Confirmed by salon"
+        },
+        {
+          "status": "completed",
+          "at": "2026-12-15T12:05:00",
+          "note": "Visit completed"
+        }
       ]
     }
-    
   ]
 }

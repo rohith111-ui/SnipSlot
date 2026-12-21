@@ -1,0 +1,348 @@
+.page {
+  min-height: 100vh;
+  background: #f7f6f3;
+  color: #171717;
+  padding: 24px 16px 112px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.shell {
+  width: min(100%, 448px);
+  margin: 0 auto;
+}
+
+.topBar {
+  display:flex;
+
+  margin-bottom: -20px;
+}
+
+.circleButton {
+  width: 30px;
+  height: 30px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e2dc;
+  border-radius: 50%;
+  background:#fff;
+  color: #171717;
+  text-decoration: none;
+}
+
+button.circleButton {
+  cursor: pointer;
+  justify-self: end;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  color: #171717;
+  text-decoration: none;
+  font-size: 31px;
+  
+  font-weight: 900;
+  letter-spacing: -1.8px;
+  white-space: nowrap;
+}
+
+.brand span span,
+.brand > span > span {
+  color: #f0440a;
+}
+
+.brandMark {
+  width: 40px;
+  height: 54px;
+  object-fit: contain;
+  transform: rotate(-8deg);
+}
+
+.heading {
+  margin-top: 14px;
+  margin-bottom: 0px;
+}
+
+.heading p {
+  color: #66625f;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.heading h1 {
+  margin: 0;
+  color: #171717;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 61px;
+  line-height: 0.88;
+  letter-spacing: -3.5px;
+}
+
+.heading strong {
+  color: #ed4b12;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 900;
+}
+
+.wave {
+  width: 100%;
+  height: 58px;
+  margin: 0px 0 0px;
+  overflow: visible;
+}
+
+.wave path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wave path:first-child {
+  stroke: #d19a71;
+  stroke-width: 4;
+  opacity: 0.72;
+}
+
+.wave path:last-child {
+  stroke: #86aaa0;
+  stroke-width: 3;
+  opacity: 0.68;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin: 8px 0 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: #efefef;
+  height: 50px;width : 100%;
+  overflow: hidden;
+}
+
+.tabs button {
+  height: 40px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: #686868;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #dcdcdc;
+  color: #686868;
+  font-size: 19px;
+}
+
+.tabs button.activeTab {
+  margin: 6px;
+  background: #fff;
+  color: #ed4b12;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.tabs button.activeTab span {
+  background: #ed4b12;
+  color: #fff;
+}
+
+.bookingList {
+  display: grid;
+  gap: 10px;
+}
+
+.bookingCard {
+  padding: 20px 26px 22px;
+  border: 1px solid #dfddd8;
+  border-radius: 27px;
+  background: #fff;
+  box-shadow: 0 2px 2px rgb(0 0 0 / 2%);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #666;
+  font-size: 16px;
+}
+
+.pending,
+.confirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pending {
+  background: #fff0d9;
+  color: #ad6800;
+}
+
+.confirmed {
+  background: #dff8e9;
+  color: #008a55;
+}
+
+.pending i,
+.confirmed i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59a00;
+}
+
+.confirmed i {
+  background: #20a875;
+}
+
+.bookingCard h2 {
+  margin: 24px 0 8px;
+  color: #171717;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 0;
+  letter-spacing: -1px;
+}
+
+.summary {
+  margin: 0;
+  line-height: 2.5;
+  color: #666;
+  font-size: 14px;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0px 0 8px;
+  color: #303030;
+  font-size: 14px;
+}
+
+.cardActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.cancelButton {
+  height: 35px;
+  border: 1.5px solid #ef6d6d;
+  border-radius: 20px;
+  background: #fff;
+  color: #d52d34;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.TrackButton {
+  height: 35px;
+  border: 1.5px solid #ef6d6d;
+  border-radius: 20px;
+  background: #fff;
+  color: #d52d34;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.cancelNote {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 16px;
+  text-align: center;
+}
+
+.archiveNote,
+.emptyState {
+  color: #777;
+  text-align: center;
+  font-size: 16px;
+}
+
+.archiveNote {
+  margin: 30px 0 8px;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 45px 20px;
+  border: 1px solid #dfddd8;
+  border-radius: 27px;
+  background: #fff;
+}
+
+.rebookButton {
+  width: 100%;
+  height: 38px;
+  margin-top: 12px;
+  border: 1.5px solid #ef6d6d;
+  border-radius: 20px;
+  background: #fff;
+  color: #d52d34;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bottomNav {
+  position: fixed;
+  z-index: 20;
+  bottom: 10px;
+  left: 50%;
+  width: min(calc(100% - 16px), 448px);
+  height: 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  transform: translateX(-50%);
+  border: 1px solid #dedbd5;
+  border-bottom: 0;
+  border-radius: 34px 34px 34px 34px;
+  background: rgb(255 255 255 / 97%);
+}
+
+.bottomNav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #989898;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.bottomNav .activeNav {
+  color: #ed4b12;
+}
+.bottomNav  :hover {
+  color : #ed4b12;
+}
