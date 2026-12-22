@@ -124,13 +124,8 @@ export default function AdminDashboard() {
         <section className={styles.metricCard}>
             <h2>Expected revenue</h2>
             <strong>₹{expectedRevenue}</strong>
+            <p>From Confirmed &amp; completed</p>
         </section>
-
-        <section className={styles.metricCard}>
-            <h2>Next 5 appointments</h2>
-            <strong>{nextAppointments.length}</strong>
-        </section>
-
         </div>
         <section className={styles.appointments}>
   <h2>Upcoming appointments</h2>

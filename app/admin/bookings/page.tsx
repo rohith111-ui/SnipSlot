@@ -77,7 +77,7 @@ export default function Bookings() {
     reason = ""
   ) {
     if (status === "rejected" && !reason.trim()) {
-      setMessage("Booking Updated Successfully.");
+      setMessage("Enter a reason before rejecting the booking.");
       return;
     }
 
@@ -189,6 +189,7 @@ export default function Bookings() {
               <tr>
                 <th>Booking ID</th>
                 <th>Customer</th>
+                <th>Phone</th>
                 <th>Date</th>
                 <th>Time</th>
                 <th>Status</th>
@@ -263,39 +264,59 @@ export default function Bookings() {
       )}
 
       {rejectingId && (
-        <section className={styles.filters}>
-          <label>
-            Reason for rejection
-            <textarea
-              value={rejectReason}
-              onChange={(event) => setRejectReason(event.target.value)}
-              placeholder="Enter a reason"
-              rows={3}
-            />
-          </label>
-
-          <button
-            type="button"
-            className={styles.reject}
-            disabled={!rejectReason.trim()}
-            onClick={() =>
-              changeStatus(rejectingId, "rejected", rejectReason.trim())
-            }
-          >
-            Confirm rejection
-          </button>
-
-          <button
-            type="button"
-            className={styles.clearButton}
-            onClick={() => {
+        <div
+          className={styles.overlay}
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
               setRejectingId("");
               setRejectReason("");
-            }}
+            }
+          }}
+        >
+          <section
+            className={styles.rejectDialog}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reject-dialog-title"
           >
-            Close
-          </button>
-        </section>
+            <h2 id="reject-dialog-title">Reject booking</h2>
+
+            <label>
+              Reason for rejection
+              <textarea
+                value={rejectReason}
+                onChange={(event) => setRejectReason(event.target.value)}
+                placeholder="Enter a reason"
+                rows={4}
+                autoFocus
+              />
+            </label>
+
+            <div className={styles.rejectDialogActions}>
+              <button
+                type="button"
+                className={styles.clearButton}
+                onClick={() => {
+                  setRejectingId("");
+                  setRejectReason("");
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className={styles.reject}
+                disabled={!rejectReason.trim()}
+                onClick={() =>
+                  changeStatus(rejectingId, "rejected", rejectReason.trim())
+                }
+              >
+                Confirm rejection
+              </button>
+            </div>
+          </section>
+        </div>
       )}
 
       {/* Feedback */}

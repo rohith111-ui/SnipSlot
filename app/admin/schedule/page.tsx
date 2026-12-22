@@ -152,6 +152,19 @@ export default function AdminSchedule() {
     setMessage("");
   }
 
+  function updateSlotLength(value: string) {
+    setSchedule((current) => {
+      if (!current) return current;
+
+      return {
+        ...current,
+        slotLengthMin: Number(value),
+      };
+    });
+
+    setMessage("");
+  }
+
   function handleSave() {
     if (!schedule) return;
 
@@ -197,166 +210,195 @@ export default function AdminSchedule() {
   return (
     <AdminShell>
       <div className={styles.page}>
-        <header className={styles.header}>
-          <h1>Schedule</h1>
-          <p>Manage salon hours, breaks and holidays.</p>
-        </header>
-
         {schedule && (
           <>
-            <section className={styles.card}>
-              <h2>Working hours</h2>
-              <p>Set your salon opening and closing times.</p>
-
-              {days.map((day) => {
-                const hours = schedule.workingHours[day.key];
-
-                if (!hours) return null;
-
-                return (
-                  <div key={day.key} className={styles.dayRow}>
-                    <strong>{day.name}</strong>
-
-                    <input
-                      type="time"
-                      aria-label={`${day.name} opening time`}
-                      value={hours.open}
-                      disabled={hours.closed}
-                      onChange={(e) =>
-                        updateDay(day.key, "open", e.target.value)
-                      }
-                    />
-
-                    <span>to</span>
-
-                    <input
-                      type="time"
-                      aria-label={`${day.name} closing time`}
-                      value={hours.close}
-                      disabled={hours.closed}
-                      onChange={(e) =>
-                        updateDay(day.key, "close", e.target.value)
-                      }
-                    />
-
-                    <label className={styles.closedLabel}>
-                      <input
-                        type="checkbox"
-                        className={styles.switch}
-                        checked={hours.closed}
-                        onChange={(e) =>
-                          updateDay(day.key, "closed", e.target.checked)
-                        }
-                      />
-                      Closed
-                    </label>
-                  </div>
-                );
-              })}
-            </section>
-
-            <section className={styles.card}>
-              <h2>Break times</h2>
-              <p>Breaks apply to all working days.</p>
-
-              {schedule.breaks.map((item, index) => (
-                <div key={index} className={styles.breakRow}>
-                  <input
-                    type="text"
-                    aria-label="Break name"
-                    placeholder="Break name"
-                    value={item.label}
-                    onChange={(e) =>
-                      updateBreak(index, "label", e.target.value)
-                    }
-                  />
-
-                  <input
-                    type="time"
-                    aria-label="Break start"
-                    value={item.start}
-                    onChange={(e) =>
-                      updateBreak(index, "start", e.target.value)
-                    }
-                  />
-
-                  <span>to</span>
-
-                  <input
-                    type="time"
-                    aria-label="Break end"
-                    value={item.end}
-                    onChange={(e) =>
-                      updateBreak(index, "end", e.target.value)
-                    }
-                  />
-
-                  <button
-                    type="button"
-                    className={styles.removeButton}
-                    onClick={() => removeBreak(index)}
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
-
+            <header className={styles.header}>
+              <div>
+                <h1>Schedule</h1>
+                <p>Working hours, slots, breaks and holidays</p>
+              </div>
               <button
                 type="button"
-                className={styles.addButton}
-                onClick={addBreak}
+                className={styles.saveButton}
+                onClick={handleSave}
               >
-                + Add break
+                Save changes
               </button>
-            </section>
+            </header>
 
-            <section className={styles.card}>
-              <h2>Holidays</h2>
-              <p>Block bookings for a full day.</p>
+            <div className={styles.layout}>
+              <section className={`${styles.card} ${styles.workingCard}`}>
+                <h2>Working hours</h2>
 
-              <div className={styles.holidayRow}>
-                <input
-                  type="date"
-                  aria-label="Holiday date"
-                  value={holidayDate}
-                  onChange={(e) => setHolidayDate(e.target.value)}
-                />
+                <div className={styles.dayList}>
+                  {days.map((day) => {
+                    const hours = schedule.workingHours[day.key];
+                    if (!hours) return null;
 
-                <button
-                  type="button"
-                  className={styles.addButton}
-                  onClick={addHoliday}
-                >
-                  + Add holiday
-                </button>
-              </div>
+                    return (
+                      <div key={day.key} className={styles.dayRow}>
+                        <strong className={styles.dayName}>{day.name}</strong>
 
-              {schedule.holidays.length === 0 && (
-                <p>No holidays added yet.</p>
-              )}
+                        <label className={styles.closedLabel}>
+                          <input
+                            type="checkbox"
+                            className={styles.switch}
+                            checked={!hours.closed}
+                            aria-label={`${day.name} open`}
+                            onChange={(e) =>
+                              updateDay(day.key, "closed", !e.target.checked)
+                            }
+                          />
+                        </label>
 
-              {schedule.holidays.map((date) => (
-                <div key={date} className={styles.holidayItem}>
-                  <strong>{date}</strong>
+                        {hours.closed ? (
+                          <span className={styles.closedText}>Closed</span>
+                        ) : (
+                          <>
+                            <input
+                              type="time"
+                              className={styles.Worktime2}
+                              aria-label={`${day.name} opening time`}
+                              value={hours.open}
+                              onChange={(e) =>
+                                updateDay(day.key, "open", e.target.value)
+                              }
+                            />
+                            <input
+                              type="time"
+                              className={styles.Worktime2}
+                              aria-label={`${day.name} closing time`}
+                              value={hours.close}
+                              onChange={(e) =>
+                                updateDay(day.key, "close", e.target.value)
+                              }
+                            />
+                          </>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
 
+              <div className={styles.rightColumn}>
+                <section className={`${styles.card} ${styles.slotCard}`}>
+                  <div>
+                    <h2>Slot length</h2>
+                    <p className={styles.cardSubtitle}>Fixed for all days</p>
+                  </div>
+                  <select
+                    className={styles.slotSelect}
+                    aria-label="Slot length"
+                    value={schedule.slotLengthMin}
+                    onChange={(e) => updateSlotLength(e.target.value)}
+                  >
+                    <option value="15">15 min</option>
+                    <option value="30">30 min</option>
+                    <option value="45">45 min</option>
+                    <option value="60">60 min</option>
+                    <option value="90">90 min</option>
+                    <option value="120">120 min</option>
+                  </select>
+                </section>
+
+                <section className={`${styles.card} ${styles.breakCard}`}>
+                  <h2>Break time</h2>
+                  {schedule.breaks.map((item, index) => (
+                    <div key={index} className={styles.breakRow}>
+                      <input
+                        type="text"
+                        aria-label="Break name"
+                        value={item.label}
+                        onChange={(e) =>
+                          updateBreak(index, "label", e.target.value)
+                        }
+                      />
+                      <div className={styles.breakTimes}>
+                        <input
+                          type="time"
+                          className={styles.breaktime2}
+                          aria-label={`${item.label} break start`}
+                          value={item.start}
+                          onChange={(e) =>
+                            updateBreak(index, "start", e.target.value)
+                          }
+                        />
+                        <input
+                          type="time"
+                          className={styles.breaktime2}
+                          aria-label={`${item.label} break end`}
+                          value={item.end}
+                          onChange={(e) =>
+                            updateBreak(index, "end", e.target.value)
+                          }
+                        />
+                        {schedule.breaks.length > 1 && (
+                          <button
+                            type="button"
+                            className={styles.inlineRemove}
+                            onClick={() => removeBreak(index)}
+                            aria-label={`Remove ${item.label}`}
+                          >
+                            ×
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                   <button
                     type="button"
-                    className={styles.removeButton}
-                    onClick={() => removeHoliday(date)}
+                    className={styles.addButton}
+                    onClick={addBreak}
                   >
-                    Remove
+                    + Add
                   </button>
-                </div>
-              ))}
-            </section>
+                </section>
 
-            <button
-              type="button"
-              className={styles.saveButton}
-              onClick={handleSave}
-            >
-              Save Schedule
-            </button>
+                <section className={`${styles.card} ${styles.holidaysCard}`}>
+                  <div className={styles.cardHeading}>
+                    <h2>Holidays</h2>
+                    <div className={styles.holidayControls}>
+                      <input
+                        type="date"
+                        aria-label="Holiday date"
+                        value={holidayDate}
+                        onChange={(e) => setHolidayDate(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className={styles.addButton}
+                        onClick={addHoliday}
+                      >
+                        + Add
+                      </button>
+                    </div>
+                  </div>
+
+                  {schedule.holidays.length === 0 && (
+                    <p className={styles.emptyText}>No holidays added yet.</p>
+                  )}
+
+                  {schedule.holidays.map((date) => (
+                    <div key={date} className={styles.holidayItem}>
+                      <strong>{new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+                        weekday: "short",
+                        day: "2-digit",
+                        month: "short",
+                      })}</strong>
+                      <button
+                        type="button"
+                        className={styles.inlineRemove}
+                        onClick={() => removeHoliday(date)}
+                        aria-label={`Remove holiday ${date}`}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </section>
+              </div>
+            </div>
 
             {message && (
               <p role="status" className={styles.message}>

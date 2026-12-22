@@ -111,13 +111,25 @@ export default function PickSlotPage() {
   }, []);
 
   useEffect(() => {
-    if (!selectedDate) return;
-    const timer = window.setTimeout(() => {
-      setSlots(getAvailableSlots(selectedDate, bookingDuration));
-      setSelectedTime("");
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [selectedDate, bookingDuration]);
+  if (!selectedDate) return;
+
+  function refreshAvailability() {
+    setSchedule(getSchedule());
+    setSlots(getAvailableSlots(selectedDate, bookingDuration));
+    setSelectedTime("");
+  }
+
+  const timer = window.setTimeout(refreshAvailability, 0);
+
+  window.addEventListener("storage", refreshAvailability);
+  window.addEventListener("focus", refreshAvailability);
+
+  return () => {
+    window.clearTimeout(timer);
+    window.removeEventListener("storage", refreshAvailability);
+    window.removeEventListener("focus", refreshAvailability);
+  };
+}, [selectedDate, bookingDuration]);
 
   const selectedDateObject = selectedDate ? dateFromKey(selectedDate) : null;
   const dayHours =

@@ -79,7 +79,11 @@
   font-weight: 500;
   color: #666;
 }
-
+.metricCard p {
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+}
 .metricCard strong {
   font-size: 32px;
   color: #f0440a;
@@ -222,8 +226,53 @@
   inset: 0;
   z-index: 50;
   background: rgb(0 0 0 / 35%);
+  display: grid;
+  place-items: center;
+  padding: 20px;
 }
 
+.rejectDialog {
+  width: min(480px, 100%);
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 25%);
+}
+
+.rejectDialog h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.rejectDialog p {
+  margin: 0 0 18px;
+  color: #666;
+}
+
+.rejectDialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.rejectDialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d8d0c4;
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.rejectDialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
 .drawer {
   position: absolute;
   right: 0;

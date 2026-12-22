@@ -1,90 +1,116 @@
 .page {
-  padding: 30px;
-  color: #191919;
+  --orange: #d84b16;
+  min-height: 100%;
+  padding: 28px 32px 40px;
+  color: #171717;
+  background: #fff;
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 24px;
 }
 
 .header h1 {
+  margin: 0 0 2px;
   font-size: 34px;
-  margin: 0;
-  font-weight: 700;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
-.page p {
-  color: #66615b;
-  margin: 6px 0 16px;
+.header p {
+  margin: 8px 0 0;
+  color: #69645f;
+  font-size: 14px;
+}
+
+.saveButton {
+  border: 0;
+  border-radius: 13px;
+  background: var(--orange);
+  color: #fff;
+  padding: 16px 23px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(216, 75, 22, 0.16);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(560px, 1.45fr) minmax(360px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
 }
 
 .card {
   background: #fff;
-  border: 1px solid #e5ded5;
-  border-radius: 20px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e8e1d8;
+  border-radius: 22px;
+  box-shadow: 0 5px 18px rgba(37, 29, 20, 0.055);
 }
 
 .card h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 18px;
+  font-weight: 800;
 }
 
-.dayRow,
-.breakRow,
-.holidayRow,
-.holidayItem {
-  display: flex;
+.workingCard {
+  padding: 28px;
+}
+
+.dayList {
+  margin-top: 20px;
+}
+
+.dayRow {
+  display: grid;
+  grid-template-columns: 150px 74px minmax(130px, 1fr) minmax(130px, 1fr);
   align-items: center;
-  flex-wrap: wrap;
   gap: 12px;
-  padding: 16px 0;
+  min-height: 68px;
+  border-bottom: 1px solid #ece6de;
 }
 
-.dayRow,
-.breakRow,
-.holidayItem {
-  border-bottom: 1px solid #e5ded5;
+.dayRow:last-child {
+  border-bottom: 0;
 }
 
-.dayRow strong {
-  min-width: 110px;
-}
-
-.card input[type="time"],
-.card input[type="date"],
-.card input[type="text"] {
-  padding: 10px 12px;
-  border: 1px solid #ded6cc;
-  border-radius: 10px;
-  background: #faf8f5;
-  color: #191919;
-  font: inherit;
-}
-
-.card input:disabled {
-  opacity: 0.5;
+.dayName {
+  font-size: 15px;
 }
 
 .closedLabel {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  color: #555;
   cursor: pointer;
 }
 
 .switch {
   appearance: none;
   position: relative;
-  width: 44px;
-  height: 26px;
+  width: 46px;
+  height: 28px;
+  margin: 0;
   border-radius: 999px;
-  background: #ccc7bf;
+  background: #ccc8c2;
   cursor: pointer;
+  transition: background 150ms;
+}
+.Worktime2 {
+  padding-left: 35px;
+  padding-right: 25px;
 }
 
 .switch::before {
@@ -92,78 +118,189 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: white;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
   transition: transform 150ms;
 }
 
 .switch:checked {
-  background: #d93600;
+  background: var(--orange);
 }
 
 .switch:checked::before {
   transform: translateX(18px);
 }
 
-.addButton,
-.removeButton {
-  padding: 10px 16px;
-  border: 1px solid #ded6cc;
-  border-radius: 10px;
-  background: white;
-  cursor: pointer;
+.dayRow input[type="time"],
+.breakTimes input[type="time"],
+.holidayControls input[type="date"] {
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #ded8cf;
+  border-radius: 12px;
+  background: #fafafa;
+  color: #1c1c1c;
+  font: inherit;
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
+}
+
+.closedText {
+  grid-column: 3 / 5;
+  color: #777;
+  font-size: 15px;
+}
+
+.slotCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width : 100%;
+  min-height: 82px;
+  padding: 22px 24px;
+}
+
+.cardSubtitle {
+  margin: 3px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.slotSelect {
+  min-width: 100px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #24201d;
+  color: #fff;
+  padding: 0 16px;
+  font: inherit;
   font-weight: 600;
+  text-align: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.breakCard,
+.holidaysCard {
+  padding: 24px;
+}
+
+.breakRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee8df;
+}
+
+.breakRow > input[type="text"] {
+  border: 0;
+  background: transparent;
+  color: #222;
+  font: inherit;
+  
+  font-weight: 400;
+  font-size: 18px;
+  padding: 0;
+}
+
+.breakTimes put[type = "date"] {
+
+  padding-left: 25px;
+  padding-right: 15px;
+}
+.breakTimes {
+  display: grid;
+  grid-template-columns:1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
 }
 
 .addButton {
-  color: #d93600;
-  margin-top: 8px;
-}
-
-.removeButton {
-  color: #b42318;
-}
-
-.holidayItem {
-  justify-content: space-between;
-}
-
-.saveButton {
-  background: #d93600;
-  color: white;
-  border: none;
+  height: 42px;
+  border: 1px solid #d9d3ca;
   border-radius: 12px;
-  padding: 14px 24px;
-  font-size: 15px;
+  background: #fff;
+  color: #2d2925;
+  padding: 0 14px;
+  font: inherit;
   font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.inlineRemove {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-size: 28px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.saveButton:hover {
-  background: #b82e00;
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.page .message {
+.holidayControls {
+  display: flex;
+  gap: 8px;
+}
+
+.holidayControls input[type="date"] {
+  width: 140px;
+  height: 42px;
+  font-size: 12px;
+  padding-left:25px ;
+  padding-right: 10px;
+}
+
+.holidayControls .addButton {
+  margin-top: 0;
+  height: 42px;
+  margin-left: 20px;
+  white-space: nowrap;
+}
+
+.holidayItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  border-bottom: 1px solid #eee8df;
+  font-size: 14px;
+}
+
+.holidayItem:last-child {
+  border-bottom: 0;
+}
+.breaktime2{
+  padding-left: 35px;
+  padding-right : 25px
+}
+.emptyText {
+  color: #777;
+  font-size: 13px;
+  margin: 18px 0 0;
+}
+
+.message {
+  color: #4b4640;
   margin-top: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-@media (max-width: 600px) {
-  .page {
-    padding: 16px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .dayRow strong {
-    width: 100%;
-  }
-
-  .closedLabel {
-    margin-left: 0;
-  }
-}
