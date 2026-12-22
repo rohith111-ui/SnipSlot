@@ -84,12 +84,6 @@ export default function ReviewPage() {
     return;
   }
 
-  const persisted = await persistBookingToData(result.booking);
-  if (!persisted.ok) {
-    setMessage(persisted.error ?? "Booking saved locally, but not to booking data.");
-    return;
-  }
-
   sessionStorage.removeItem("snipslot_booking_draft");
   router.push(`/BookingStatus?bookingId=${result.booking.id}`);
 }
