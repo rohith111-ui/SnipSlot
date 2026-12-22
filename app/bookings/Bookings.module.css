@@ -266,8 +266,10 @@ button.circleButton {
   border: 1.5px solid #ef6d6d;
   border-radius: 20px;
   background: #fff;
-  color: #d52d34;
+  color:#d52d34;
   font: inherit;
+  text-align: center;
+  padding-top: 5px;
   font-size: 16px;
   cursor: pointer;
 }

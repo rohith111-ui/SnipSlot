@@ -30,17 +30,23 @@ export default function BookingStatusPage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-  const bookingId = new URLSearchParams(window.location.search).get("bookingId");
-  if (!bookingId) return;
+    const timer = window.setTimeout(() => {
+      const bookingId = new URLSearchParams(window.location.search).get("bookingId");
+      if (!bookingId) return;
 
-  const savedBooking = getBookings().find((item: Booking) => item.id === bookingId);
-  if (!savedBooking) return;
+      const savedBooking = getBookings().find((item: Booking) => item.id === bookingId);
+      if (!savedBooking) return;
 
-  setBooking(savedBooking);
-  setServices(
-    getServices().filter((service) => savedBooking.serviceIds.includes(service.id))
-  );
-}, []);
+      setBooking(savedBooking);
+      setServices(
+        getServices().filter((service) =>
+          savedBooking.serviceIds.includes(service.id)
+        )
+      );
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const total = services.reduce((sum, service) => sum + service.price, 0);
 
@@ -71,11 +77,12 @@ export default function BookingStatusPage() {
   return (
     <main className={styles.page}>
       <div className={styles.shell}>
-        <Link href="/pick-slot" className={styles.backButton} aria-label="Back to services">
+        <Link href="/bookings" className={styles.backButton} aria-label="Back to bookings">
           <ArrowLeft size={20} />
         </Link>
         <Link href="/" className={styles.brandHeader} aria-label="SnipSlot home">
           <span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/FullLogo1.png"
               alt="SnipSlot logo"

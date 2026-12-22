@@ -19,14 +19,18 @@ export default function LoginView() {
   const isExpanded = Boolean(error || showNameField || name.length > 0);
 
   useEffect(() => {
-    ensureSeeded();
-    const existingUser = getCurrentUser();
-    if (existingUser?.phone) {
-      setPhone(existingUser.phone);
-      if (existingUser.name) {
-        setName(existingUser.name);
+    const timer = window.setTimeout(() => {
+      ensureSeeded();
+      const existingUser = getCurrentUser();
+      if (existingUser?.phone) {
+        setPhone(existingUser.phone);
+        if (existingUser.name) {
+          setName(existingUser.name);
+        }
       }
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   function handlePhoneChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -109,6 +113,8 @@ export default function LoginView() {
       >
         <div>
           <div className={styles.brandHeader} style = {{marginTop :"15px"}}>
+            
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/FullLogo1.png"
               alt="SnipSlot logo"

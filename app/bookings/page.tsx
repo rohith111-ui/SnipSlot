@@ -62,21 +62,27 @@ export default function BookingsPage() {
   const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
   const [storedBookings, setStoredBookings] = useState<StoredBooking[]>([]);
   const [services, setServices] = useState<Service[]>([]);
+  const [nowMs, setNowMs] = useState(0);
 
   useEffect(() => {
-    const user = getCurrentUser();
-    if (!user?.phone) {
-      setStoredBookings([]);
+    const timer = window.setTimeout(() => {
+      setNowMs(Date.now());
+      const user = getCurrentUser();
+      if (!user?.phone) {
+        setStoredBookings([]);
+        setServices(getServices());
+        return;
+      }
+      const phone = String(user.phone).replace(/\D/g, "");
+      const phoneBookings = getBookings().filter(
+        (booking: StoredBooking) =>
+          String(booking.phone || "").replace(/\D/g, "") === phone
+      );
+      setStoredBookings(phoneBookings);
       setServices(getServices());
-      return;
-    }
-    const phone = String(user.phone).replace(/\D/g, "");
-    const phoneBookings = getBookings().filter(
-      (booking: StoredBooking) =>
-        String(booking.phone || "").replace(/\D/g, "") === phone
-    );
-    setStoredBookings(phoneBookings);
-    setServices(getServices());
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   function rebook(booking: Booking) {
@@ -88,7 +94,7 @@ export default function BookingsPage() {
   }
 
   async function cancelBooking(bookingId: string) {
-    if (!window.confirm("Cancel this booking? It will be removed.")) return;
+    if (!window.confirm("Cancel Booking")) return;
     const result = await deleteBooking(bookingId);
     if (!result.ok) {
       window.alert(result.error || "Unable to cancel booking.");
@@ -127,7 +133,7 @@ export default function BookingsPage() {
     const stored = storedBookings.find((item) => item.id === booking.id);
     if (!stored) return false;
     const bookingDate = new Date(`${stored.date}T${stored.startTime}:00`);
-    return bookingDate.getTime() >= Date.now() &&
+    return nowMs > 0 && bookingDate.getTime() >= nowMs &&
       !["completed", "cancelled", "rejected", "no-show"].includes(stored.status);
   });
   const pastBookings = bookings.filter((booking) => {
@@ -135,7 +141,7 @@ export default function BookingsPage() {
     if (!stored) return false;
     const bookingDate = new Date(`${stored.date}T${stored.startTime}:00`);
     return ["completed", "cancelled", "rejected", "no-show"].includes(stored.status) ||
-      bookingDate.getTime() < Date.now();
+      (nowMs > 0 && bookingDate.getTime() < nowMs);
   });
   const visibleBookings = tab === "upcoming" ? upcomingBookings : pastBookings;
 
@@ -148,6 +154,7 @@ export default function BookingsPage() {
           </Link>
 
           <Link href="/" className={styles.brand} aria-label="SnipSlot home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/FullLogo1.png" alt="" className={styles.brandMark} />
             <span>
               Sni<span>p</span>Slot

@@ -35,17 +35,21 @@ export default function ReviewPage() {
   const router = useRouter();
   const [message, setMessage] = useState("");
   useEffect(() => {
-    const savedDraft = sessionStorage.getItem("snipslot_booking_draft");
+    const timer = window.setTimeout(() => {
+      const savedDraft = sessionStorage.getItem("snipslot_booking_draft");
 
-    if (!savedDraft) return;
+      if (!savedDraft) return;
 
-    const booking: BookingDraft = JSON.parse(savedDraft);
-    setDraft(booking);
+      const booking: BookingDraft = JSON.parse(savedDraft);
+      setDraft(booking);
 
-    const allServices: Service[] = getServices();
-    setServices(
-      allServices.filter((service) => booking.serviceIds.includes(service.id))
-    );
+      const allServices: Service[] = getServices();
+      setServices(
+        allServices.filter((service) => booking.serviceIds.includes(service.id))
+      );
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
   const [note, setNote] = useState("");
 
@@ -98,6 +102,7 @@ export default function ReviewPage() {
             </Link>
               <Link href="/" className={styles.brandHeader} aria-label="SnipSlot home">
                 <span>
+                 {/* eslint-disable-next-line @next/next/no-img-element */}
                  <img
                     src="/FullLogo1.png"
                     alt="SnipSlot logo"

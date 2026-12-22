@@ -1,0 +1,169 @@
+.page {
+  padding: 30px;
+  color: #191919;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 34px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.page p {
+  color: #66615b;
+  margin: 6px 0 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5ded5;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.dayRow,
+.breakRow,
+.holidayRow,
+.holidayItem {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.dayRow,
+.breakRow,
+.holidayItem {
+  border-bottom: 1px solid #e5ded5;
+}
+
+.dayRow strong {
+  min-width: 110px;
+}
+
+.card input[type="time"],
+.card input[type="date"],
+.card input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid #ded6cc;
+  border-radius: 10px;
+  background: #faf8f5;
+  color: #191919;
+  font: inherit;
+}
+
+.card input:disabled {
+  opacity: 0.5;
+}
+
+.closedLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: #555;
+  cursor: pointer;
+}
+
+.switch {
+  appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ccc7bf;
+  cursor: pointer;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 150ms;
+}
+
+.switch:checked {
+  background: #d93600;
+}
+
+.switch:checked::before {
+  transform: translateX(18px);
+}
+
+.addButton,
+.removeButton {
+  padding: 10px 16px;
+  border: 1px solid #ded6cc;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.addButton {
+  color: #d93600;
+  margin-top: 8px;
+}
+
+.removeButton {
+  color: #b42318;
+}
+
+.holidayItem {
+  justify-content: space-between;
+}
+
+.saveButton {
+  background: #d93600;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saveButton:hover {
+  background: #b82e00;
+}
+
+.page .message {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .dayRow strong {
+    width: 100%;
+  }
+
+  .closedLabel {
+    margin-left: 0;
+  }
+}

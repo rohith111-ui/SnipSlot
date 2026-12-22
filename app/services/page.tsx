@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Clock4, Plus,Bell,CalendarDays,Home,Minus, ArrowRight } from "lucide-react";
+import { ArrowLeft, Clock4, Bell, CalendarDays, Home, ArrowRight } from "lucide-react";
 import { getServices } from "../../lib/store";
 import styles from "./Services.module.css";
 
@@ -15,6 +15,7 @@ type Service = {
   durationMin: number;
   description: string;
   active: boolean;
+  image?: string;
 };
 
 const CATEGORIES = ["all", "hair", "skin", "beard"];
@@ -35,19 +36,38 @@ export default function ServicesPage() {
   const router = useRouter();
   const [services, setServices] = useState<Service[]>([]);
   const [category, setCategory] = useState("all");
-  const [query, setQuery] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   useEffect(() => {
-    setServices(getServices().filter((service: Service) => service.active));
-    const savedIds = sessionStorage.getItem(SELECTED_SERVICES_KEY);
-    if (savedIds) {
-      const parsedIds: unknown = JSON.parse(savedIds);
-      if (Array.isArray(parsedIds) && parsedIds.every((id) => typeof id === "string")) {
-        setSelectedIds(parsedIds);
+    const timer = window.setTimeout(() => {
+      setServices(getServices().filter((service: Service) => service.active));
+      const savedIds = sessionStorage.getItem(SELECTED_SERVICES_KEY);
+      if (savedIds) {
+        const parsedIds: unknown = JSON.parse(savedIds);
+        if (Array.isArray(parsedIds) && parsedIds.every((id) => typeof id === "string")) {
+          setSelectedIds(parsedIds);
+        }
       }
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+      function refreshServices() {
+        setServices(
+          getServices().filter((service: Service) => service.active)
+        );
+      }
+
+      window.addEventListener("storage", refreshServices);
+      window.addEventListener("focus", refreshServices);
+
+      return () => {
+        window.removeEventListener("storage", refreshServices);
+        window.removeEventListener("focus", refreshServices);
+      };
+    }, []);
 
   function toggleService(id: string) {
     const nextIds = selectedIds.includes(id)
@@ -66,10 +86,7 @@ export default function ServicesPage() {
   const visibleServices = services.filter((service) => {
     const matchesCategory =
       category === "all" || service.category === category;
-    const matchesSearch = service.name
-      .toLowerCase()
-      .includes(query.trim().toLowerCase());
-    return matchesCategory && matchesSearch;
+    return matchesCategory;
   });
 
   return (
@@ -101,9 +118,10 @@ export default function ServicesPage() {
         <section className={styles.serviceList}>
           {visibleServices.map((service) => (
             <article className={styles.serviceCard} key={service.id}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className={styles.serviceImage}
-                src={serviceImages[service.id] || "/FullLogo1.png"}
+              src={service.image || serviceImages[service.id] || "/FullLogo1.png"}
                 alt=""
               />
               <div className={styles.serviceInfo}>

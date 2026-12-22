@@ -36,6 +36,20 @@ export async function DELETE(request) {
     const dataPath = path.join(process.cwd(), "data", "data.json");
     const data = JSON.parse(await fs.readFile(dataPath, "utf8"));
     const bookings = Array.isArray(data.bookings) ? data.bookings : [];
+    const booking = bookings.find((item) => item.id === id);
+    if (!booking) {
+      return Response.json({ ok: false, error: "Booking not found." }, { status: 404 });
+    }
+
+    const slotStart = new Date(`${booking.date}T${booking.startTime}:00`);
+    const hoursUntilSlot = (slotStart.getTime() - Date.now()) / (1000 * 60 * 60);
+    if (hoursUntilSlot < 2) {
+      return Response.json(
+        { ok: false, error: "Bookings can only be cancelled up to 2 hours before the slot." },
+        { status: 409 }
+      );
+    }
+
     data.bookings = bookings.filter((booking) => booking.id !== id);
     await fs.writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
     return Response.json({ ok: true, id });

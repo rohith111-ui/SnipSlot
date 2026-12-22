@@ -109,22 +109,240 @@
       "customerName": "Rohith",
       "phone": "9014437022",
       "serviceIds": [
-        "s4",
-        "s6"
+        "s_1797917817611"
       ],
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "startTime": "18:00",
-      "durationMin": 60,
-      "total": 450,
+      "durationMin": 30,
+      "total": 130,
       "note": "",
-      "id": "b68445",
+      "id": "b65498",
       "status": "pending",
       "rejectReason": "",
-      "createdAt": "2026-12-21T06:41:08.445Z",
+      "createdAt": "2026-12-22T05:37:45.498Z",
       "history": [
         {
           "status": "pending",
-          "at": "2026-12-21T06:41:08.445Z",
+          "at": "2026-12-22T05:37:45.498Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s4"
+      ],
+      "date": "2026-12-21",
+      "startTime": "19:30",
+      "durationMin": 30,
+      "total": 200,
+      "note": "",
+      "id": "b28791",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T13:47:08.791Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T13:47:08.791Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "date": "2026-12-22",
+      "startTime": "14:30",
+      "durationMin": 120,
+      "total": 1000,
+      "note": "",
+      "id": "b86813",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T13:13:06.813Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T13:13:06.813Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "date": "2026-12-24",
+      "startTime": "16:00",
+      "durationMin": 120,
+      "total": 1000,
+      "note": "",
+      "id": "b39027",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T13:10:38.995Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T13:10:38.995Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "date": "2026-12-23",
+      "startTime": "16:00",
+      "durationMin": 120,
+      "total": 1000,
+      "note": "",
+      "id": "b40683",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T12:32:20.683Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T12:32:20.683Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "ramu",
+      "phone": "9014437021",
+      "serviceIds": [
+        "s3",
+        "s4"
+      ],
+      "date": "2026-12-23",
+      "startTime": "15:00",
+      "durationMin": 60,
+      "total": 350,
+      "note": "",
+      "id": "b76861",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T12:11:16.861Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T12:11:16.861Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "ramu",
+      "phone": "9014437021",
+      "serviceIds": [
+        "s3",
+        "s4"
+      ],
+      "date": "2026-12-24",
+      "startTime": "15:00",
+      "durationMin": 60,
+      "total": 350,
+      "note": "",
+      "id": "b10889",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T12:05:10.889Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T12:05:10.889Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "ramu",
+      "phone": "9014437021",
+      "serviceIds": [
+        "s3",
+        "s4"
+      ],
+      "date": "2026-12-25",
+      "startTime": "16:30",
+      "durationMin": 60,
+      "total": 350,
+      "note": "",
+      "id": "b06012",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T11:48:26.012Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T11:48:26.012Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "Rohith",
+      "phone": "9014437022",
+      "serviceIds": [
+        "s1",
+        "s2"
+      ],
+      "date": "2026-12-27",
+      "startTime": "15:00",
+      "durationMin": 90,
+      "total": 900,
+      "note": "",
+      "id": "b76159",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T08:26:16.159Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T08:26:16.159Z",
+          "note": "Booking requested"
+        }
+      ]
+    },
+    {
+      "customerName": "raju",
+      "phone": "3434344343",
+      "serviceIds": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "date": "2026-12-21",
+      "startTime": "18:00",
+      "durationMin": 90,
+      "total": 650,
+      "note": "",
+      "id": "b31923",
+      "status": "pending",
+      "rejectReason": "",
+      "createdAt": "2026-12-21T07:02:11.923Z",
+      "history": [
+        {
+          "status": "pending",
+          "at": "2026-12-21T07:02:11.923Z",
           "note": "Booking requested"
         }
       ]
@@ -166,7 +384,7 @@
       "total": 850,
       "note": "",
       "id": "b35995",
-      "status": "Confirmed",
+      "status": "confirmed",
       "rejectReason": "",
       "createdAt": "2026-12-21T06:05:35.995Z",
       "history": [

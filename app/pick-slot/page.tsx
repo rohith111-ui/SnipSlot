@@ -9,7 +9,6 @@ import {
   Bell,
   CalendarDays,
   Check,
-  Clock3,
   Home,
 } from "lucide-react";
 import { getAvailableSlots, getSchedule, getServices } from "../../lib/store";
@@ -83,34 +82,41 @@ export default function PickSlotPage() {
   const totalPrice = services.reduce((total, service) => total + service.price, 0);
 
   useEffect(() => {
-    const rawIds = sessionStorage.getItem(SELECTED_SERVICES_KEY);
-    const ids: unknown = rawIds ? JSON.parse(rawIds) : [];
-    const selectedIds = Array.isArray(ids)
-      ? ids.filter((id): id is string => typeof id === "string")
-      : [];
-    const availableServices: Service[] = getServices();
-    setServices(
-      availableServices.filter(
-        (service) => selectedIds.includes(service.id) && service.active
-      )
-    );
-    setSchedule(getSchedule());
+    const timer = window.setTimeout(() => {
+      const rawIds = sessionStorage.getItem(SELECTED_SERVICES_KEY);
+      const ids: unknown = rawIds ? JSON.parse(rawIds) : [];
+      const selectedIds = Array.isArray(ids)
+        ? ids.filter((id): id is string => typeof id === "string")
+        : [];
+      const availableServices: Service[] = getServices();
+      setServices(
+        availableServices.filter(
+          (service) => selectedIds.includes(service.id) && service.active
+        )
+      );
+      setSchedule(getSchedule());
 
-    const today = new Date();
-    const nextDates = Array.from({ length: 7 }, (_, index) => {
-      const date = new Date(today);
-      date.setHours(0, 0, 0, 0);
-      date.setDate(today.getDate() + index);
-      return date;
-    });
-    setDates(nextDates);
-    setSelectedDate(toDateKey(nextDates[0]));
+      const today = new Date();
+      const nextDates = Array.from({ length: 7 }, (_, index) => {
+        const date = new Date(today);
+        date.setHours(0, 0, 0, 0);
+        date.setDate(today.getDate() + index);
+        return date;
+      });
+      setDates(nextDates);
+      setSelectedDate(toDateKey(nextDates[0]));
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
     if (!selectedDate) return;
-    setSlots(getAvailableSlots(selectedDate, bookingDuration));
-    setSelectedTime("");
+    const timer = window.setTimeout(() => {
+      setSlots(getAvailableSlots(selectedDate, bookingDuration));
+      setSelectedTime("");
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [selectedDate, bookingDuration]);
 
   const selectedDateObject = selectedDate ? dateFromKey(selectedDate) : null;
@@ -143,6 +149,7 @@ export default function PickSlotPage() {
             <ArrowLeft size={28} />
           </Link>
           <Link href="/" className={styles.brand} aria-label="SnipSlot home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/FullLogo1.png" alt="" />
             <span>
               Sni<span className={styles.brandAccent}>p</span>Slot

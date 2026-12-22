@@ -101,12 +101,13 @@ export default function HomePage() {
   }, [router]);
 
   useEffect(() => {
-    loadHomeData();
+    const timer = window.setTimeout(loadHomeData, 0);
 
     // Sync across tabs when focus returns or localStorage updates
     window.addEventListener("focus", loadHomeData);
     window.addEventListener("storage", loadHomeData);
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener("focus", loadHomeData);
       window.removeEventListener("storage", loadHomeData);
     };
@@ -141,6 +142,7 @@ export default function HomePage() {
             <div className={styles.topBar}>
               <Link href="/" className={styles.brandHeader} aria-label="SnipSlot home">
                 <span>
+                 {/* eslint-disable-next-line @next/next/no-img-element */}
                  <img
                     src="/FullLogo1.png"
                     alt="SnipSlot logo"
@@ -152,7 +154,7 @@ export default function HomePage() {
                 </span>
               </Link>
               <Link
-                href="/bookings"
+                href="/notifications"
                 className={styles.notificationButton}
                 aria-label={
                   unreadCount
@@ -226,6 +228,7 @@ export default function HomePage() {
                   className={styles.serviceCard}
                 >
                   <div className={styles.serviceImageWrap}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={cat.image}
                       alt={`${cat.title} services`}
